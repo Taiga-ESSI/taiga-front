@@ -19,3 +19,7 @@ app/modules/compile-modules/
 yarn.lock
 package-lock.json
 conf/conf.json
+
+# Per deployment logo
+app/images/custom/*
+!app/images/custom/.gitkeep

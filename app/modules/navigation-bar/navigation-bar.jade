@@ -12,7 +12,15 @@ nav.navbar(ng-if="vm.isEnabledHeader")
             href="https://taiga.io/",
             title="{{'PROJECT.NAVIGATION.HOMEPAGE' | translate}}"
         )
-            include ../../svg/logo.svg
+            //- Per-deployment logo (git-ignored, see app/images/custom/).
+            //- Falls back to the default Taiga logo if the file is missing.
+            img.custom-logo(
+                src="#{v}/images/custom/fib.png"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
+                alt="FIB"
+            )
+            span.default-logo(style="display:none")
+                include ../../svg/logo.svg
 
         a.logo(
             ng-if="vm.isAuthenticated"
@@ -20,7 +28,15 @@ nav.navbar(ng-if="vm.isEnabledHeader")
             tg-nav="home",
             title="{{'PROJECT.NAVIGATION.HOMEPAGE' | translate}}"
         )
-            include ../../svg/logo.svg
+            //- Per-deployment logo (git-ignored, see app/images/custom/).
+            //- Falls back to the default Taiga logo if the file is missing.
+            img.custom-logo(
+                src="#{v}/images/custom/fib.png"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
+                alt="FIB"
+            )
+            span.default-logo(style="display:none")
+                include ../../svg/logo.svg
 
         .topnav-dropdown-wrapper(
             ng-if="vm.isAuthenticated"
