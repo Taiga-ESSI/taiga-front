@@ -701,9 +701,20 @@ gulp.task("express", function (cb) {
         port: 35729
     }));
 
+    app.all(/^\/v-\d+\//, function (req, res) {
+        // Never serve index.html as a fallback for stale/missing versioned assets
+        res.status(404).end();
+    });
+
     app.all("/*", function (req, res, next) {
         //Just send the index.html for other files to support HTML5Mode
-        res.sendFile("index.html", { root: __dirname + "/dist/" });
+        res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+        res.sendFile("index.html", {
+            root: __dirname + "/dist/",
+            etag: false,
+            lastModified: false,
+            cacheControl: false
+        });
     });
 
     app.listen(9001);
@@ -751,7 +762,9 @@ gulp.task("default", gulp.series(
         "app-watch",
         "jslibs-watch",
         "jade-deploy",
-        "elements",
+        "elements"
+    ),
+    gulp.parallel(
         "express",
         "watch"
     ))
