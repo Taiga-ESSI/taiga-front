@@ -20,6 +20,6 @@ yarn.lock
 package-lock.json
 conf/conf.json
 
-# Per deployment logo
+# Per deployment logos
 app/images/custom/*
 !app/images/custom/.gitkeep

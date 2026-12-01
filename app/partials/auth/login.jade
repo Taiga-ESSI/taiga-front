@@ -11,7 +11,13 @@ div.wrapper
     div.auth
         div.auth-container
             div.logo-svg
-                img(src="#{v}/images/upc-logos/EssiLogo.png", alt="UPC ESSI Logo", style="height: 100px; width: auto")
+                //- Per-deployment login logo (git-ignored, see app/images/custom/).
+                //- Falls back to the default ESSI logo if the file is missing.
+                img.login-logo(
+                    src="#{v}/images/custom/login-logo.svg"
+                    onerror="this.onerror=null;this.src='#{v}/images/upc-logos/EssiLogo.png';this.alt='UPC ESSI Logo'"
+                    alt="Login Logo"
+                )
 
             h1.login-title TAIGA - ESSI
 
