@@ -9,7 +9,8 @@ nav.navbar(ng-if="vm.isEnabledHeader")
     .nav-left
         a.logo(
             ng-if="!vm.isAuthenticated"
-            href="https://taiga.io/",
+            href="#",
+            tg-nav="discover",
             title="{{'PROJECT.NAVIGATION.HOMEPAGE' | translate}}"
         )
             //- Per-deployment logo (git-ignored, see app/images/custom/).
