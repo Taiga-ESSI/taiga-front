@@ -9,10 +9,19 @@ nav.navbar(ng-if="vm.isEnabledHeader")
     .nav-left
         a.logo(
             ng-if="!vm.isAuthenticated"
-            href="https://taiga.io/",
+            href="#",
+            tg-nav="discover",
             title="{{'PROJECT.NAVIGATION.HOMEPAGE' | translate}}"
         )
-            include ../../svg/logo.svg
+            //- Per-deployment logo (git-ignored, see app/images/custom/).
+            //- Falls back to the default Taiga logo if the file is missing.
+            img.custom-logo(
+                src="#{v}/images/custom/fib.png"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
+                alt="FIB"
+            )
+            span.default-logo(style="display:none")
+                include ../../svg/logo.svg
 
         a.logo(
             ng-if="vm.isAuthenticated"
@@ -20,7 +29,15 @@ nav.navbar(ng-if="vm.isEnabledHeader")
             tg-nav="home",
             title="{{'PROJECT.NAVIGATION.HOMEPAGE' | translate}}"
         )
-            include ../../svg/logo.svg
+            //- Per-deployment logo (git-ignored, see app/images/custom/).
+            //- Falls back to the default Taiga logo if the file is missing.
+            img.custom-logo(
+                src="#{v}/images/custom/fib.png"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
+                alt="FIB"
+            )
+            span.default-logo(style="display:none")
+                include ../../svg/logo.svg
 
         .topnav-dropdown-wrapper(
             ng-if="vm.isAuthenticated"
@@ -44,6 +61,24 @@ nav.navbar(ng-if="vm.isEnabledHeader")
         )
 
     .nav-right(ng-if="vm.isAuthenticated")
+        //- If user has exactly one edition, go directly to it; otherwise to home
+        a(
+            ng-if="vm.isInstructor && !vm.instructorSingleEditionKey"
+            tg-nav="instructor-home"
+            ng-class="{'active': vm.active == 'instructor'}"
+            title="{{'INSTRUCTOR.SECTION_NAME' | translate}}"
+            style="display:flex; align-items:center;"
+        )
+            span(translate="INSTRUCTOR.NAV_LINK")
+        a(
+            ng-if="vm.isInstructor && vm.instructorSingleEditionKey"
+            tg-nav="instructor-edition:editionKey=vm.instructorSingleEditionKey"
+            ng-class="{'active': vm.active == 'instructor'}"
+            title="{{'INSTRUCTOR.SECTION_NAME' | translate}}"
+            style="display:flex; align-items:center;"
+        )
+            span(translate="INSTRUCTOR.NAV_LINK")
+
         a(
             tg-nav="discover",
             ng-class="{'active': vm.active == 'discover' }"
