@@ -45,12 +45,23 @@ $dropdown-width: 260px;
 
     .nav-left {
         .logo {
+            align-items: center;
+            display: flex;
             padding: .3rem .4rem;
 
             svg {
                 @include svg-size(2.2rem);
 
                 fill: $color-black600;
+            }
+
+            // Per-deployment logo: fit the navbar height, keep aspect ratio
+            img.custom-logo {
+                display: block;
+                height: calc(#{$navbar} - 20px);
+                max-width: 120px;
+                object-fit: contain;
+                width: auto;
             }
         }
     }

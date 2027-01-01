@@ -47,8 +47,21 @@ _getMetricPalette = (metricId) ->
 
 _buildCategoryPalettes = (categoriesData) ->
     grouped = {}
-    return grouped unless categoriesData? and angular.isArray(categoriesData)
-    for entry in categoriesData when entry?
+    return grouped unless categoriesData?
+    # Accept both a flat list and a dict grouped by category name
+    # (same as buildMetricCategoryPalettes in the student metrics view).
+    entries = []
+    if angular.isArray(categoriesData)
+        entries = categoriesData
+    else if typeof categoriesData is "object"
+        for own groupName, value of categoriesData when value?
+            items = if angular.isArray(value) then value else [value]
+            for item in items when item?
+                if item.name or item.category or item.displayName
+                    entries.push(item)
+                else
+                    entries.push(angular.extend({}, item, { name: groupName }))
+    for entry in entries when entry?
         nameKey = (entry.name or entry.category or entry.displayName or '').toString().trim().toLowerCase()
         continue unless nameKey
         upper = parseFloat(entry.upperThreshold)
